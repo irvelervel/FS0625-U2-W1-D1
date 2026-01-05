@@ -1,0 +1,94 @@
+/* come sviluppatore frontend nel 2026 è vostra responsabilità creare delle pagine web
+in modalità "MOBILE FIRST"! (già da qualche anno Google indicizza solamente le pagine mobile) */
+
+/* noi creeremo sempre UN documento in cui verrà inserito uno o più fogli di stile in cui
+saranno presenti TUTTI gli stili applicabili al documento nelle sue diverse modalità di
+visualizzazione (generalmente "mobile"-"tablet"-"computer"). Queste porzioni di CSS verranno
+poi attivate/disattivate sulla base delle MEDIA QUERIES che imposterete */
+
+/* ricordiamoci che il CSS "base", di default (senza media queries) è quello MOBILE!! */
+/* quello che dobbiamo immaginare per gli smartphone */
+
+/* STILI MOBILE */
+h1,
+ul {
+  text-align: center;
+}
+
+ul {
+  /* ripuliamo la ul */
+  margin: 0 0 1rem 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+li a {
+  /* le a dentro gli li */
+  text-decoration: none;
+  color: black;
+  font-size: 1.2em;
+}
+
+#img-container img {
+  max-width: 100%; /* vuol dire che l'immagine NON supererà mai 400px di larghezza */
+}
+
+#img-container {
+  text-align: center;
+}
+
+#text-container p {
+  font-size: 1.2em;
+}
+
+/* STILI TABLET */
+/* il breakpoint per eccellenza oggi (2026) per i tablet è 768px */
+/* da tablet vorrei che le due section comincino ad "affiancarsi" (perchè comincia ad esserci
+un po' di spazio libero orizzontalmente) */
+
+/* per sovrascrivere o applicare nuovo CSS solamente da 768px in poi utilizziamo le 
+MEDIA QUERIES */
+@media screen and (min-width: 768px) {
+  /* questo blocco è come se fosse governato da un "IF" */
+  nav li {
+    display: inline-block;
+    margin-right: 0.5em;
+  }
+
+  #img-container,
+  #text-container {
+    display: inline-block;
+    width: 49.5%;
+  }
+
+  #text-container {
+    vertical-align: top;
+  }
+
+  #text-container p {
+    margin: 0;
+  }
+}
+
+/* STILI PC */
+@media speech and (min-width: 992px) {
+  header {
+    margin-bottom: 3rem;
+  }
+}
+
+/* STILI STAMPA */
+@media print {
+  /* nascondo l'header */
+  header {
+    display: none;
+  }
+
+  /* adatto sempre le sezioni in orizzontale, devo rifarlo perchè in print non si
+  applicano i blocchi definiti con le media screen */
+  #img-container,
+  #text-container {
+    display: inline-block;
+    width: 49.5%;
+  }
+}
